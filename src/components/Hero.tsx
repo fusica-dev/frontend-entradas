@@ -12,7 +12,7 @@ const slides = [
   },
   {
     image: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1800&q=85",
-    eyebrow: "Vive el Festival Cultural",
+    eyebrow: "Vive el Festival de la Música",
   },
 ];
 
@@ -44,14 +44,14 @@ export default function Hero() {
       ))}
 
       <div className="relative z-10 mx-auto flex min-h-[640px] max-w-7xl items-center px-5 pb-16 pt-28 lg:min-h-[700px] lg:px-8">
-        <div className="max-w-3xl">
+        <div className="max-w-4xl">
           <p className="mb-5 flex items-center gap-3 text-xs font-black uppercase tracking-[0.28em] text-orange-300">
             <span className="h-px w-10 bg-orange-300" />
             {slides[slide].eyebrow}
           </p>
           <h1 className="text-5xl font-black leading-[0.94] tracking-tight text-white sm:text-6xl lg:text-8xl">
             <span className="block">Festival</span>
-            <span className="block text-sky-300">Cultural 2026</span>
+            <span className="block text-sky-300">de la Música 2026</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-sky-100 sm:text-xl">
             Una celebración única de talento, arte y comunidad. Vive una tarde inolvidable en el campus UTEC.

@@ -1,6 +1,6 @@
-# Festival Cultural 2026
+# Festival de la Música 2026
 
-Aplicación web responsive para la venta de entradas del Festival Cultural 2026.
+Aplicación web responsive para la venta de entradas del Festival de la Música 2026.
 
 ## Tecnologias
 
