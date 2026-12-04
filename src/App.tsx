@@ -10,6 +10,66 @@ import type { BingoAssignment, DocumentType, GuestTicket, TicketType, UtecTicket
 const makeId = () => `UTEC-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
 
 export default function App() {
+  const showThankYouPage = import.meta.env.VITE_SHOW_THANK_YOU_PAGE === "true";
+
+  if (showThankYouPage) return <ThankYouPage />;
+
+  return <TicketingApp />;
+}
+
+function ThankYouPage() {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-sky-50 via-white to-cyan-100 px-5 py-12">
+      <section
+        aria-labelledby="thank-you-title"
+        className="w-full max-w-2xl rounded-3xl border border-sky-100 bg-white px-6 py-12 text-center shadow-xl shadow-sky-900/10 sm:px-12 sm:py-16"
+      >
+        <div
+          aria-hidden="true"
+          className="mx-auto mb-7 grid h-20 w-20 place-items-center rounded-full bg-sky-100 text-sky-800"
+        >
+          <svg
+            className="h-10 w-10"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M20 7v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7" />
+            <path d="M3 7h18l-2-4H5L3 7Z" />
+            <path d="m9 13 2 2 4-4" />
+          </svg>
+        </div>
+        <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-sky-700">
+          Festival de la Música UTEC 2026
+        </p>
+        <h1
+          id="thank-you-title"
+          className="text-3xl font-black tracking-tight text-slate-900 sm:text-5xl"
+        >
+          ¡Gracias por tu contribución!
+        </h1>
+        <p className="mx-auto mt-5 max-w-xl text-lg leading-8 text-slate-600">
+          El proceso de compra de entradas en línea ha finalizado. Gracias por
+          ser parte y apoyar este festival.
+        </p>
+        <div className="mt-9 rounded-2xl bg-sky-50 px-5 py-5 text-left sm:px-7">
+          <p className="font-bold text-sky-950">
+            ¿Eres parte de la comunidad UTEC?
+          </p>
+          <p className="mt-2 leading-7 text-sky-900">
+            Aún puedes adquirir tus entradas <strong>en puerta</strong>, en el
+            auditorio.
+          </p>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+function TicketingApp() {
   const [utecTickets, setUtecTickets] = useState<UtecTicket[]>([]);
   const [guestTickets, setGuestTickets] = useState<GuestTicket[]>([]);
   const [bingoAssignments, setBingoAssignments] = useState<BingoAssignment[]>([]);
